@@ -29,6 +29,26 @@ Track aircraft parts from production to retirement. Educational project; all dat
    dotnet run --project src/api --launch-profile http
    ```
 
+## Changing the database password
+PostgreSQL applies `POSTGRES_PASSWORD` only when its data volume is created for the first time.
+If you change the password in `.env` later, the old password stays active. To apply a new one:
+1. Update `POSTGRES_PASSWORD` in `.env`.
+2. Recreate the database (this deletes all local data):
+   ```sh
+   docker compose down -v
+   docker compose up -d
+   ```
+3. Update the user-secrets connection string (step 3 above) with the same password.
+
+The password in `.env` and in user-secrets must always match, otherwise you get
+`password authentication failed`.
+
+## Running only fast tests
+Tests marked `Category=Integration` need the PostgreSQL container. To skip them:
+```sh
+dotnet test AircraftParts.slnx --filter "Category!=Integration"
+```
+
 ## Project layout
 - `src/api` — ASP.NET Core Web API (EF Core, PostgreSQL)
 - `tests/AircraftParts.Tests` — xUnit tests
