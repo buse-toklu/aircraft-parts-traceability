@@ -1,8 +1,14 @@
 name: CI
 
 on:
+  # Run on pushes to main and on pull requests (avoids running twice for PR branches).
   push:
+    branches: [main]
   pull_request:
+
+# Least privilege: the workflow only needs to read the repository.
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
