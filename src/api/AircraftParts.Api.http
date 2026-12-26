@@ -1,0 +1,5 @@
+@AircraftParts.Api_HostAddress = http://localhost:5062
+
+GET {{AircraftParts.Api_HostAddress}}/health
+
+###
